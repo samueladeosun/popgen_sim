@@ -5,7 +5,7 @@ simulator is tested against an exact mathematical result.
 
 ![Fixation probability vs selection](docs/figures/fixation_vs_selection.png)
 
-## Why
+## Why?
 
 A new gene variant either spreads through a population or disappears, and chance
 plays a large part in which one happens. Population genetics has three standard
@@ -18,7 +18,7 @@ known exactly: the probability that a variant takes over, how fast genetic
 variation is lost, and how long it takes until the outcome is decided. The tests
 are statistical and deterministic, so a wrong result fails, not just a crash.
 
-## What is in it
+## Content
 
 | Model | Simulator | Checked against (exact unless stated) |
 |---|---|---|
