@@ -1,7 +1,5 @@
 # popgensim
 
-<!-- DRAFT by Claude: edit the three marked sections until they sound like you. -->
-
 Fast simulations of genetic drift and selection in a population, where every
 simulator is tested against an exact mathematical result.
 
