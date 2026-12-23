@@ -68,3 +68,14 @@ def test_both_branches_agree_near_zero():
 def test_s_at_most_minus_one_rejected():
     with pytest.raises(ValueError):
         theory.moran_fixation_probability(10, 3, -1.0)
+
+
+def test_theory_input_checks():
+    with pytest.raises(ValueError):
+        theory.moran_fixation_probability(0, 0, 0.1)
+    with pytest.raises(ValueError):
+        theory.moran_fixation_probability(10, 2.5, 0.1)
+    with pytest.raises(ValueError):
+        theory.moran_expected_heterozygosity(10, 1.7, 1)
+    with pytest.raises(ValueError):
+        theory.neutral_mean_absorption_time(50, 1.5)

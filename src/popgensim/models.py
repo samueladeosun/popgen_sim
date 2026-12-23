@@ -40,6 +40,12 @@ def _check_count(N: int, i0: int, s: float) -> None:
         raise ValueError("need s > -1")
 
 
+def _check_positive(**kw: float) -> None:
+    for name, val in kw.items():
+        if not np.isfinite(val) or val <= 0:
+            raise ValueError(f"{name} must be positive and finite")
+
+
 def _check_freq(x0: float, s: float) -> None:
     if not 0.0 <= x0 <= 1.0:
         raise ValueError("need 0 <= x0 <= 1")
@@ -128,6 +134,8 @@ def wright_fisher_paths(
 ) -> np.ndarray:
     """Wright-Fisher frequencies, shape (n_reps, generations + 1)."""
     _check(N, n_reps)
+    if generations < 0:
+        raise ValueError("generations must be >= 0")
     _check_freq(x0, s)
     out = np.empty((n_reps, generations + 1))
     x = np.full(n_reps, float(x0))
@@ -180,6 +188,7 @@ def diffusion_paths(
     """
     _check(N, n_reps)
     _check_freq(x0, 0.0)
+    _check_positive(t_max=t_max, dt=dt)
     n_steps = int(np.ceil(t_max / dt))
     times = np.arange(n_steps + 1) * dt
     out = np.empty((n_reps, n_steps + 1))
@@ -205,6 +214,7 @@ def diffusion_absorption(
     """Euler-Maruyama until the clipped path hits 0 or 1 (time in generations)."""
     _check(N, n_reps)
     _check_freq(x0, 0.0)
+    _check_positive(dt=dt)
     x = np.full(n_reps, float(x0))
     t = np.zeros(n_reps)
     alive = (x > 0) & (x < 1)

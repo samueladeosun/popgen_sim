@@ -37,8 +37,8 @@ above uses this.
 ## Install
 
 ```bash
-git clone https://github.com/samueladeosun/popgen_sim.git
-cd popgen_sim
+git clone https://github.com/samueladeosun/popgen-sim.git
+cd popgen-sim
 pip install -e ".[dev]"
 ```
 

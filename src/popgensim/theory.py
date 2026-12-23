@@ -27,14 +27,19 @@ def _ruin_ratio(u: float, v: float, c: float) -> float:
     return float(np.exp(c * (v - u)) * np.expm1(c * u) / np.expm1(c * v))
 
 
+def _check_unit(N: float, x0: float) -> None:
+    if N <= 0 or not 0.0 <= x0 <= 1.0:
+        raise ValueError("need N > 0 and 0 <= x0 <= 1")
+
+
 def moran_fixation_probability(N: int, i0: int, s: float) -> float:
     """Exact probability that A fixes in the Moran model, started from i0 copies.
 
     The embedded jump chain is a gambler's ruin with ratio r = 1 + s of up- to
     down-rates, so P = (1 - r^{-i0}) / (1 - r^{-N}); for s = 0 this is i0 / N.
     """
-    if not 0 <= i0 <= N:
-        raise ValueError("need 0 <= i0 <= N")
+    if N < 1 or int(i0) != i0 or not 0 <= i0 <= N:
+        raise ValueError("need N >= 1 and an integer 0 <= i0 <= N")
     if s <= -1:
         raise ValueError("need s > -1")
     # r^{-i} = exp(-i log1p(s)); log1p keeps small s accurate
@@ -58,6 +63,7 @@ def moran_expected_heterozygosity(N: int, x0: float, t: np.ndarray | float) -> n
     Exact: with f(x) = x(1-x) and jumps of size h = 1/N at rate N x (1-x) each way,
     the generator gives Gf(x) = -2 h^2 N x(1-x) = -(2/N) f(x).
     """
+    _check_unit(N, x0)
     return x0 * (1 - x0) * np.exp(-2 * np.asarray(t, dtype=float) / N)
 
 
@@ -66,6 +72,7 @@ def wf_expected_heterozygosity(N: int, x0: float, t: np.ndarray | int) -> np.nda
 
     Exact: E[X'(1 - X') | X = x] = x - (x^2 + x(1-x)/N) = x(1-x)(1 - 1/N).
     """
+    _check_unit(N, x0)
     return x0 * (1 - x0) * (1 - 1 / N) ** np.asarray(t, dtype=float)
 
 
@@ -76,6 +83,7 @@ def neutral_mean_absorption_time(N: int, x0: float) -> float:
     Exact for the diffusion only; for discrete Wright-Fisher it is an approximation
     (N = 50, x0 = 0.5: exact WF mean 67.5 generations vs 69.3 from this formula).
     """
+    _check_unit(N, x0)
     if x0 in (0.0, 1.0):
         return 0.0
     return float(-2 * N * (x0 * np.log(x0) + (1 - x0) * np.log(1 - x0)))

@@ -68,7 +68,7 @@ def test_wf_fixation_close_to_kimura():
     N, x0, s, n = 100, 0.1, 0.02, 20_000
     res = pg.wright_fisher_absorption(N, x0, s, n, rng(5))
     kim = pg.kimura_fixation_probability(N, x0, s)
-    # diffusion error at N = 100 is well below the Monte Carlo error used here
+    # the diffusion error at N = 100 (exact WF 0.3338 vs Kimura 0.3358) is about 0.6 SE here
     assert within(res.fixation_probability, kim, res.fixation_se, k=4.5)
 
 
@@ -110,3 +110,12 @@ def test_invalid_inputs_rejected():
         pg.moran_absorption(10, 3, -1.0, 5, rng())
     with pytest.raises(ValueError):
         pg.wright_fisher_paths(10, 1.5, 0.0, 3, 5, rng())
+
+
+def test_bad_time_inputs():
+    with pytest.raises(ValueError):
+        pg.diffusion_absorption(50, 0.5, 0.0, 0.0, 10, rng(1))
+    with pytest.raises(ValueError):
+        pg.diffusion_paths(50, 0.5, 0.0, 1.0, -0.1, 10, rng(1))
+    with pytest.raises(ValueError):
+        pg.wright_fisher_paths(50, 0.5, 0.0, -1, 10, rng(1))
